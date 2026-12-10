@@ -1,35 +1,19 @@
-import { useState } from "react";
-const initialGameBoard = [
-  [null, null, null],
-  [null, null, null],
-  [null, null, null],
-];
-
-export default function GameBoard({ onSelectSquare, activePlayer }) {
-  const [gameBoard, setGameBoard] = useState(initialGameBoard);
-
-  function handleSelectSquare(rolIndex, colIndex) {
-    setGameBoard((prevGameBoard) => {
-      const updatedGameBoard = [...prevGameBoard];
-      updatedGameBoard[rolIndex][colIndex] = activePlayer;
-      return updatedGameBoard;
-    });
-    onSelectSquare();
-  }
-
+export default function GameBoard({ onSelectSquare, board }) {
   return (
     <ol id="game-board">
-      {gameBoard.map((row, rowIndex) => {
+      {board.map((row, rowIndex) => {
         return (
           <li key={rowIndex}>
             <ol>
-              {row.map((col, colIndex) => {
+              {row.map((playerSymbol, colIndex) => {
                 return (
                   <li key={colIndex}>
                     <button
-                      onClick={() => handleSelectSquare(rowIndex, colIndex)}
+                      onClick={() => onSelectSquare(rowIndex, colIndex)}
+                      //if the a particular button is equal to X r O then it shud be disbaled
+                      disabled={playerSymbol !== null}
                     >
-                      {col}
+                      {playerSymbol}
                     </button>
                   </li>
                 );

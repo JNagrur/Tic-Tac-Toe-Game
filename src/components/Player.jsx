@@ -1,11 +1,20 @@
 import { useState } from "react";
 
-export default function Player({ initialPlayerName, playerSymbol, isActive }) {
+export default function Player({
+  initialPlayerName,
+  playerSymbol,
+  isActive,
+  onPlayerNameChange,
+}) {
   const [isEditing, setIsEditing] = useState(false);
   const [playerName, setPlayerName] = useState(initialPlayerName);
 
   function handleEditButton() {
     setIsEditing((prevValue) => !prevValue);
+    //on click of 'Save'(not on editing)
+    if (isEditing) {
+      onPlayerNameChange(playerSymbol, playerName);
+    }
   }
 
   function handleInputChange(event) {
